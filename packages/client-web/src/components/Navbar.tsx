@@ -29,11 +29,10 @@ const navLinks: {
         { name: "Vaccination", href: "/vaccinations" },
         { name: "Patient and Visitor Guidelines", href: "/patient-visitor-guidelines" },
         { name: "Admission Guidelines", href: "/admission-guidelines" },
-        { name: "News & Media", href: "/news-media" },
-        { name: "Gallery", href: "/gallery" },
         { name: "Virtual Tour", href: "/virtual-tour" },
       ],
     },
+    { name: "NEWS & MEDIA", href: "/news-media" },
     { name: "CONTACT US", href: "/contact" },
   ];
 
