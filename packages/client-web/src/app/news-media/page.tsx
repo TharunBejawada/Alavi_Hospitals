@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import NewsCuttingsSection from "@/components/news-media/NewsCuttingsSection";
-import EventPhotosSection from "@/components/news-media/EventPhotosSection";
+import NewsCuttingsSection from "../../components/news-media/NewsCuttingsSection";
+import EventPhotosSection from "../../components/news-media/EventPhotosSection";
 
 export const metadata: Metadata = {
   title: "News, Media & Gallery | Alavi Hospitals IDPL, Hyderabad",
