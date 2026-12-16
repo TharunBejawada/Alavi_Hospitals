@@ -76,7 +76,6 @@ const EVENT_GROUPS: EventGroup[] = [
 ];
 
 export default function EventPhotosSection() {
-  const [offsets, setOffsets] = useState<Record<string, number>>({});
   const [lightbox, setLightbox] = useState<{
     eventTitle: string;
     images: { src: string; alt: string }[];
@@ -110,13 +109,6 @@ export default function EventPhotosSection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightbox]);
 
-  const rotateEventPhotos = (eventId: string, delta: number) => {
-    setOffsets((prev) => ({
-      ...prev,
-      [eventId]: ((prev[eventId] ?? 0) + delta + 5) % 5,
-    }));
-  };
-
   const openPhotoLightbox = (event: EventGroup, clickedSlot: PhotoSlot) => {
     if (!clickedSlot.src) return;
     const realImages = event.photos
@@ -147,16 +139,12 @@ export default function EventPhotosSection() {
         {/* Event Groups */}
         <div className="space-y-12 md:space-y-14">
           {EVENT_GROUPS.map((event) => {
-            const offset = offsets[event.id] ?? 0;
-            const orderedPhotos = event.photos.map(
-              (_, idx) => event.photos[(idx + offset) % 5]
-            );
-            const mainPhoto = orderedPhotos[0];
-            const sidePhotos = orderedPhotos.slice(1);
+            const mainPhoto = event.photos[0];
+            const sidePhotos = event.photos.slice(1);
 
             return (
               <div key={event.id}>
-                {/* Event Title & Arrows */}
+                {/* Event Title & Arrows (Carousel disabled until full images are added) */}
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-white text-[18px] sm:text-[21px] font-semibold">
                     {event.title}
@@ -164,17 +152,17 @@ export default function EventPhotosSection() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => rotateEventPhotos(event.id, -1)}
+                      disabled
                       aria-label={`Previous ${event.title} photos`}
-                      className="w-8 h-8 rounded-full border border-white/30 bg-white/10 text-white/80 hover:bg-white hover:text-[#663399] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full border border-white/30 bg-white/10 text-white/50 flex items-center justify-center cursor-not-allowed"
                     >
                       <HiChevronLeft size={18} />
                     </button>
                     <button
                       type="button"
-                      onClick={() => rotateEventPhotos(event.id, 1)}
+                      disabled
                       aria-label={`Next ${event.title} photos`}
-                      className="w-8 h-8 rounded-full bg-white text-[#663399] hover:bg-white/90 flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-white/60 text-[#663399]/60 flex items-center justify-center shadow-sm cursor-not-allowed"
                     >
                       <HiChevronRight size={18} />
                     </button>
