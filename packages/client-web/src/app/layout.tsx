@@ -15,6 +15,7 @@ import Footer from "../components/Footer";
 import FloatingContact from "../components/FloatingContact";
 import FloatingSideNav from "../components/FloatingSideNav";
 import CanonicalTag from "../components/CanonicalTag";
+import Breadcrumbs from "../components/Breadcrumbs";
 import MobileBottomNav from '../components/MobileBottomNav';
 import WelcomePopup from "../components/WelcomePopup";
 
@@ -36,6 +37,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   verification: {
     google: "Knxl7w2G3xxLiE3Tw4OrLQoEKVxfTCM-5xZiCoUsVXk",
@@ -104,7 +109,10 @@ export default function RootLayout({
         </noscript>
         <Navbar />
         <FloatingSideNav />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-grow">
+          <Breadcrumbs />
+          {children}
+        </main>
         <Footer /> 
         <FloatingContact />
         <MobileBottomNav />
